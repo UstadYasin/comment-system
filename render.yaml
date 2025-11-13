@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: comment-system
+    env: php
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+      php artisan key:generate
+    startCommand: php artisan serve --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        value: base64:replace_your_app_key_here
+      - key: APP_URL
+        value: https://comment-system.onrender.com
+      - key: DB_CONNECTION
+        value: sqlite
